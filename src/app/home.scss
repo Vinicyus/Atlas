@@ -1,0 +1,267 @@
+.hero {
+  background: #083f38 url('/expedition.svg') right center/100% 100% no-repeat;
+  color: white;
+  border-radius: 24px;
+  padding: 32px 42px;
+  overflow: hidden;
+}
+.date {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #ffdf93;
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.date atlas-icon {
+  font-size: 0.9rem;
+}
+h1 {
+  margin: 13px 0 6px;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+}
+.hero p {
+  color: #e0f1e9;
+  font-weight: 500;
+}
+.hero a {
+  margin-top: 23px;
+  background: #ffda7c;
+  color: #15362d;
+  width: fit-content;
+  gap: 19px;
+  padding: 0 21px;
+  min-height: 46px;
+  font-weight: 800;
+}
+.toolbar {
+  margin: 34px 0 20px;
+}
+.chooser {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.secondary {
+  color: var(--ink);
+  padding: 0 14px;
+}
+.secondary atlas-icon:first-child,
+#modes atlas-icon {
+  color: var(--green);
+}
+.secondary atlas-icon:last-child {
+  margin-left: 5px;
+  width: 17px;
+}
+#modes {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  top: calc(100% + 7px);
+  width: min(350px, 92vw);
+  padding: 6px;
+  box-shadow: 0 12px 35px #15372d24;
+  max-height: 55dvh;
+  overflow: auto;
+}
+#modes button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  border-radius: 14px;
+  padding: 12px;
+  width: 100%;
+  color: var(--ink);
+}
+#modes button:hover,
+#modes [aria-pressed='true'] {
+  background: var(--soft);
+}
+#modes small {
+  display: block;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.description {
+  margin: -8px 0 17px;
+}
+.regions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.states {
+  grid-column: 1/-1;
+  margin-top: 12px;
+}
+[data-region='6'] {
+  --bg: #e3f3d8;
+}
+[data-region='7'] {
+  --bg: #daf1f8;
+}
+.card {
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.art {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  background-color: var(--bg);
+  background-image: radial-gradient(#20544022 0.9px, transparent 1px);
+  background-size: 13px 13px;
+  background-position: center;
+}
+.art img {
+  height: 126px;
+  width: 87%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 0 #20312a15);
+}
+[data-region='0'] {
+  --bg: #daf2e8;
+}
+[data-region='1'] {
+  --bg: #e2eeff;
+}
+[data-region='2'] {
+  --bg: #ffeadb;
+}
+[data-region='3'] {
+  --bg: #fff2cf;
+}
+[data-region='4'] {
+  --bg: #eee7ff;
+}
+[data-region='5'] {
+  --bg: #ffe6ea;
+}
+.caption {
+  padding: 17px 21px;
+}
+.caption p {
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-top: 3px;
+}
+.caption span {
+  background: #f3f7f5;
+  color: var(--green);
+  padding: 10px;
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #12362913;
+  }
+  .card:hover span {
+    background: var(--green);
+    color: white;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    padding: 26px;
+    background-size: cover;
+    background-position: center;
+  }
+  .hero p {
+    max-width: 285px;
+  }
+  .regions {
+    gap: 14px;
+  }
+  .caption {
+    padding: 14px;
+  }
+  .caption span {
+    padding: 6px;
+  }
+  h3 {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  .regions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .chooser > span {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding: 23px 20px;
+    background-image:
+      linear-gradient(90deg, #073d37 0%, #073d37c9 60%, transparent 96%), url('/expedition.svg');
+    background-size:
+      cover,
+      870px 100%;
+    background-position:
+      center,
+      71% center;
+    border-radius: 18px;
+  }
+  .hero p {
+    font-size: 0.85rem;
+    max-width: 175px;
+  }
+  .hero a {
+    margin-top: 17px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .date {
+    font-size: 0.65rem;
+  }
+  h1 {
+    font-size: 1.84rem;
+  }
+  .toolbar {
+    margin: 24px 0 14px;
+    flex-wrap: wrap;
+  }
+  .toolbar h2 {
+    font-size: 1.19rem;
+  }
+  .secondary {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .regions {
+    gap: 12px;
+  }
+  .art {
+    height: 112px;
+  }
+  .art img {
+    height: 96px;
+  }
+  .caption {
+    padding: 12px;
+  }
+  .caption p {
+    font-size: 0.78rem;
+  }
+  .caption span {
+    display: none;
+  }
+  .chooser {
+    margin-left: auto;
+  }
+  h3 {
+    font-size: clamp(0.87rem, 4vw, 1.1rem);
+  }
+}

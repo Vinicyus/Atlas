@@ -1,0 +1,65 @@
+<section class="hero">
+  <div class="date">
+    <atlas-icon name="calendar" />{{ store.today() * 86400000 | date: 'EEEE, MMMM d' : 'UTC' }}
+  </div>
+  <h1>Daily Challenge</h1>
+  <p>
+    @if (daily(); as result) {
+      Today's score · {{ result.score }} / 10 countries
+    } @else {
+      10 countries. One world. A new quiz every day.
+    }
+  </p>
+  <a class="primary" routerLink="/play/0/daily"
+    >{{ daily() ? 'Play again' : 'Start challenge' }}<atlas-icon name="arrow"
+  /></a>
+</section>
+<div class="row toolbar">
+  <h2>Explore regions</h2>
+  <div class="chooser">
+    <span>Game mode</span
+    ><button
+      class="secondary"
+      aria-controls="modes"
+      [attr.aria-expanded]="open()"
+      (click)="$event.stopPropagation(); open.set(!open())"
+    >
+      <atlas-icon [name]="modes[mode()].icon" />{{ modes[mode()].name }}<atlas-icon name="down" />
+    </button>
+    @if (open()) {
+      <div id="modes" class="panel">
+        @for (k of options; track k) {
+          <button (click)="mode.set(k)" [attr.aria-pressed]="mode() === k">
+            <atlas-icon [name]="modes[k].icon" />
+            <div>
+              {{ modes[k].name }}<small>{{ modes[k].info }}</small>
+            </div>
+            @if (mode() === k) {
+              <atlas-icon name="check" />
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
+@if (mode() !== 'classic') {
+  <p class="description">{{ modes[mode()].info }}</p>
+}
+<div class="regions">
+  @for (card of cards; track card.id) {
+    @if (card.id === 6) {
+      <h2 class="states">State quizzes</h2>
+    }
+    <a class="card panel" [routerLink]="['/play', card.id, mode()]" [attr.data-region]="card.id">
+      <div class="art"><img [src]="'region-' + card.id + '.svg'" alt="" /></div>
+      <div class="row caption">
+        <div>
+          <h3>{{ card.name }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+        <span><atlas-icon name="arrow" /></span>
+      </div>
+    </a>
+  }
+</div>

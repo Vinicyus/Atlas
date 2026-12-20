@@ -1,0 +1,106 @@
+<div class="row heading">
+  <a routerLink="/" class="icon" aria-label="Leave quiz"><atlas-icon name="back" /></a>
+  <strong>{{ name }} · {{ config?.name }}</strong>
+  @if (mode === 'speed') {
+    <b>{{ seconds() }}s</b>
+  } @else {
+    <span></span>
+  }
+</div>
+@if (error()) {
+  <div class="panel message">
+    <h2>Map unavailable</h2>
+    <p>Reconnect to download the map.</p>
+    <button class="primary" (click)="load()">Retry</button>
+  </div>
+} @else if (round(); as r) {
+  @if (!r.queue.length) {
+    <div class="panel message">
+      <h2>{{ mode === 'weak' ? 'No misses to practice' : 'All caught up' }}</h2>
+      <p>
+        {{
+          mode === 'weak'
+            ? 'Play a Classic round to discover places to work on.'
+            : 'No places are due for review in this region. Try Classic for extra practice.'
+        }}
+      </p>
+      <a class="primary" routerLink="/">Explore regions</a>
+    </div>
+  } @else if (r.done) {
+    <section class="panel message">
+      <p>{{ mode === 'speed' && seconds() === 0 ? 'Time’s up' : 'Round complete' }}</p>
+      <h1>{{ score() }} / {{ r.answers.length }} correct</h1>
+      @if (!r.answers.length) {
+        <p>No answers recorded. Try again when you're ready.</p>
+      }
+      <div class="actions">
+        <button class="primary" (click)="start()">Play again</button
+        ><a routerLink="/" class="secondary">Explore regions</a>
+      </div>
+      @for (a of r.answers; track a.target.id) {
+        <div class="row result">
+          <atlas-icon [class.wrong]="!a.correct" [name]="a.correct ? 'check' : 'close'" />
+          <strong>{{ a.target.name }}</strong>
+          <p>
+            {{ a.correct ? a.target.capital : a.choice ? 'You chose ' + a.choice.name : 'Skipped' }}
+          </p>
+        </div>
+      }
+    </section>
+  } @else {
+    <div class="panel game">
+      <div class="prompt">
+        <div class="row">
+          <span>{{ r.answers.length + (r.feedback ? 0 : 1) }} / {{ r.queue.length }}</span>
+          @if (mode === 'survival') {
+            <span>{{ 3 - r.answers.length + score() }} lives</span>
+          }
+          <b>{{ score() }} correct</b>
+        </div>
+        <progress [max]="r.queue.length" [value]="r.answers.length"></progress>
+        <div aria-live="polite">
+          @if (feedback(); as a) {
+            <p [class.wrong]="!a.correct">
+              {{ a.correct ? 'Correct!' : a.choice ? 'You chose ' + a.choice.name : 'Skipped' }}
+            </p>
+            <h2>{{ a.target.name }} · {{ a.target.capital }}</h2>
+          } @else {
+            <p>
+              {{
+                mode === 'capital' ? 'Which ' + unit + ' has this capital?' : 'Find this ' + unit
+              }}
+            </p>
+            <h2>
+              {{
+                mode === 'capital'
+                  ? r.queue[r.answers.length].capital
+                  : r.queue[r.answers.length].name
+              }}
+            </h2>
+          }
+        </div>
+      </div>
+      <atlas-map
+        [data]="map()!"
+        [feedback]="feedback()"
+        [classicAnswers]="mode === 'classic' ? r.answers : null"
+        (selected)="pick($event)"
+      />
+      <div class="row foot" [class.classic]="mode === 'classic'">
+        @if (feedback()) {
+          <p>The ring marks the correct {{ unit }}.</p>
+          @if (mode !== 'speed' && mode !== 'classic') {
+            <button #nextButton class="primary" (click)="next()">
+              {{ finished() ? 'See results' : 'Next' }}<atlas-icon name="arrow" />
+            </button>
+          }
+        } @else {
+          <p>Tap a {{ unit }}. Pinch to zoom or drag to pan.</p>
+          <button class="secondary" (click)="pick(null)">Skip</button>
+        }
+      </div>
+    </div>
+  }
+} @else {
+  <p role="status">Loading map…</p>
+}

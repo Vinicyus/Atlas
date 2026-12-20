@@ -1,0 +1,66 @@
+<header>
+  <div class="wrap top">
+    <a routerLink="/" class="brand"><img width="36" height="36" alt="" src="atlas.svg" />Atlas</a>
+    <nav aria-label="Main">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        ><atlas-icon name="compass" />Play</a
+      >
+      <a routerLink="/progress" routerLinkActive="active"><atlas-icon name="chart" />Progress</a>
+    </nav>
+    <div class="streak" title="Consecutive days with a completed quiz">
+      <atlas-icon name="fire" />{{ store.streak() }} day{{ store.streak() === 1 ? '' : 's' }}
+    </div>
+    <button
+      class="icon"
+      aria-label="Settings"
+      (click)="confirming.set(false); settings.showModal()"
+    >
+      <atlas-icon name="cog" />
+    </button>
+  </div>
+</header>
+@if (store.warning()) {
+  <p role="alert" class="wrap">{{ store.warning() }}</p>
+}
+<main class="wrap"><router-outlet /></main>
+@if (offlineStatus()) {
+  <footer role="status">{{ offlineStatus() }}</footer>
+}
+<dialog #settings aria-label="Settings">
+  <div class="row">
+    <h2>Settings</h2>
+    <button class="icon" aria-label="Close settings" (click)="settings.close()">
+      <atlas-icon name="close" />
+    </button>
+  </div>
+  <label class="row"
+    >Questions per round<select
+      #length
+      [value]="store.trainingLength()"
+      (change)="store.trainingLength.set(+length.value); store.save()"
+    >
+      <option>5</option>
+      <option>10</option>
+      <option>20</option>
+      <option value="-1">All missed</option>
+    </select></label
+  >
+  <p>Only applies to Weakness Training. Classic always covers the full map.</p>
+  <label class="row"
+    >Sound effects<input
+      type="checkbox"
+      [checked]="store.sound()"
+      (change)="store.sound.set(!store.sound()); store.save()"
+  /></label>
+  <hr />
+  @if (confirming()) {
+    <p>Delete all scores, practice history and review dates from this browser?</p>
+    <div class="row">
+      <button class="secondary" (click)="confirming.set(false)">Cancel</button>
+      <button class="danger" (click)="store.reset(); settings.close()">Delete progress</button>
+    </div>
+  } @else {
+    <p>Your progress is saved on this device.</p>
+    <button class="danger" (click)="confirming.set(true)">Reset progress</button>
+  }
+</dialog>

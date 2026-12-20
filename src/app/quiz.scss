@@ -1,0 +1,118 @@
+.heading {
+  margin-bottom: 12px;
+}
+.heading strong {
+  text-align: center;
+}
+.heading span,
+.heading b {
+  width: 44px;
+}
+.game {
+  overflow: hidden;
+}
+.prompt {
+  text-align: center;
+  padding: 16px 24px 20px;
+}
+.prompt .row {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+progress {
+  width: 100%;
+  accent-color: var(--green);
+  height: 9px;
+  display: block;
+  margin: 8px 0 14px;
+}
+h2 {
+  margin-top: 4px;
+  letter-spacing: -0.03em;
+}
+atlas-map {
+  height: clamp(315px, calc(100dvh - 460px), 680px);
+}
+.foot {
+  padding: 15px 20px;
+}
+.foot.classic p {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.foot p {
+  font-size: 0.9rem;
+}
+.foot button {
+  flex: none;
+}
+.message {
+  max-width: 660px;
+  padding: 32px;
+  text-align: center;
+  margin: auto;
+}
+.message h1,
+.message p {
+  margin: 10px 0;
+}
+.message > a,
+.message > button {
+  margin: 20px auto 0;
+  width: fit-content;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px 0;
+}
+.result {
+  border-top: 1px solid var(--border);
+  text-align: left;
+  padding: 10px 0;
+}
+.result p {
+  text-align: right;
+  margin-left: auto;
+  font-size: 0.9rem;
+}
+atlas-icon,
+b {
+  color: var(--green);
+}
+.wrong {
+  color: #b03129;
+}
+.primary atlas-icon {
+  color: white;
+}
+@media (max-width: 680px) {
+  .heading {
+    margin: -12px 0 2px;
+    font-size: 0.85rem;
+  }
+  .prompt {
+    padding: 12px;
+  }
+  .foot {
+    padding: 10px;
+  }
+  .foot p {
+    font-size: 0.8rem;
+  }
+  .message {
+    padding: 16px;
+  }
+  .message h1 {
+    font-size: 1.6rem;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  atlas-map {
+    height: max(265px, calc(100dvh - 400px));
+  }
+}
