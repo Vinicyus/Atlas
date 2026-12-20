@@ -13,9 +13,10 @@
 | 8. Variants | Speedrun, Survival, Daily Challenge and Capital Challenge |
 | 9. State quizzes | Brazil and US maps with capitals, independent progress and full-map rounds |
 | 10. Feedback | Full-map Classic rounds with persistent target-only marks, mode retention across navigation and short melodic cues |
+| 11. Backups | Manual export, device sharing, restore preview and optional reminders |
 
 ## Follow-up candidates
 
 - Check installation and touch behavior on physical iOS and Android devices, especially in dense island groups.
 - Playtest timed rounds and review intervals before changing defaults.
-- Consider export and restore if progress needs to move between devices.
+- Verify file sharing to Drive on physical devices.

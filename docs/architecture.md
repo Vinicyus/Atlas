@@ -11,6 +11,10 @@ Atlas is a client-rendered Angular 22 app with strict TypeScript, standalone com
 - `store.ts` keeps reactive state and saves per-place cards, completed day numbers, round count and the last 50 results in localStorage under `atlas.v1`. The progress screen shows the last ten. Sound and Weakness Training length preferences have separate keys. If saved progress is unreadable, the current session stays in memory until an explicit reset.
 - `ngsw-config.json` prefetches the production shell, lazy bundles, manifest, icons, local font, art and all map assets. The footer checks cache contents because service worker activation alone can precede prefetch completion.
 
+## Backups
+
+The backup panel exports a versioned JSON envelope containing the creation time and progress. It uses browser downloads, an optional file picker or Web Share. Google Drive is a user-selected destination. Atlas holds no Google credentials. Restore validates the envelope and progress, compares the two saves and writes to localStorage before changing in-memory state. Reminder preferences and the last user-confirmed backup date stay local.
+
 ## Map assets
 
 The authoritative quiz catalog is `src/app/countries.ts`. Country IDs match the numeric source IDs except Kosovo, which uses 0. Region 0 and daily quizzes use the active country list. Retired island IDs remain valid in older saves. Practice statistics and new quizzes exclude those cards. Historical round scores are preserved.

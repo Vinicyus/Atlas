@@ -1,16 +1,19 @@
 import { Component, HostListener, inject, signal, isDevMode, OnDestroy } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { BackupPanel } from './backup-panel';
+import { Router } from '@angular/router';
 import { Icon } from './icon';
 import { Store } from './store';
 import { localDay, regions } from './game';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, BackupPanel],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App implements OnDestroy {
   store = inject(Store);
+  router = inject(Router);
   confirming = signal(false);
   offlineStatus = signal('');
   private poll?: number;

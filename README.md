@@ -23,6 +23,12 @@ Select a game mode and region, or start today's worldwide challenge. Tap a count
 
 Atlas keeps your selected mode when you return to the maps during the session. Classic covers every location and advances automatically. Correct Classic answers stay white with a green border. On a miss, only the requested place turns pale coral. The green ring marks it during feedback. Settings → Questions per round applies only to Weakness Training. A skip counts as a miss. Each answer updates progress immediately. Leaving a quiz discards the unfinished round. Change training length, toggle sounds or reset progress in Settings. Clearing site data removes scores and offline assets.
 
+## Back up or transfer progress
+
+From Play or Progress, open Settings → Save backup. Download JSON works offline. On a supported device, share the backup and select Google Drive in the system sheet. If Drive for desktop is installed, choose its synced folder in the save picker. Otherwise download the file and use Google Drive → New → File upload. Verify the file arrived before tapping “I saved the backup”. Optional weekly or monthly reminders appear inside Atlas.
+
+On the destination device, download the backup from Drive and use Settings → Restore backup. Select the JSON file (or the .json.txt copy used by some share sheets), compare the counts and confirm replacement. This replaces scores, streak and review history without merging. Settings and unfinished rounds stay out of the file. Keep a current copy outside the browser before clearing site data.
+
 ## Development
 
 Run `npm.cmd test -- --watch=false` for the Vitest suite. Map generation is optional. See the [architecture](docs/architecture.md) for sources, licenses and rebuild instructions.

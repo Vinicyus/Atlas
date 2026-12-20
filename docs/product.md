@@ -38,4 +38,4 @@ This quiz prioritizes recognizable land area, target spacing on a phone and regi
 
 Malta stays by preference. Other exceptions include [Singapore as a shipping hub](https://www.mpa.gov.sg/maritime-singapore/what-maritime-singapore-offers/global-hub-port) and [Bahrain for its role in Gulf maritime security](https://2021-2025.state.gov/u-s-security-cooperation-with-bahrain/).
 
-Progress is private to the browser origin. There is no cross-device sync or recovery after clearing storage. Flags and physical features are outside the quiz scope.
+Progress is private to the browser origin. Manual backup and restore can transfer progress between devices or recover it after clearing storage. Changes since the last export are not recoverable. Drive uploads use device sharing, synced folders or manual upload. There is no automatic sync. Flags and physical features are outside the quiz scope.

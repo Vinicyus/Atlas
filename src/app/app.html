@@ -22,11 +22,16 @@
 @if (store.warning()) {
   <p role="alert" class="wrap">{{ store.warning() }}</p>
 }
+@if (store.backupDue() && !router.url.startsWith('/play/')) {
+  <button class="secondary wrap" (click)="confirming.set(false); settings.showModal()">
+    Backup due · Open settings
+  </button>
+}
 <main class="wrap"><router-outlet /></main>
 @if (offlineStatus()) {
   <footer role="status">{{ offlineStatus() }}</footer>
 }
-<dialog #settings aria-label="Settings">
+<dialog (close)="backup.clear()" #settings aria-label="Settings">
   <div class="row">
     <h2>Settings</h2>
     <button class="icon" aria-label="Close settings" (click)="settings.close()">
@@ -53,6 +58,11 @@
       (change)="store.sound.set(!store.sound()); store.save()"
   /></label>
   <hr />
+  <atlas-backup #backup [hidden]="confirming() || router.url.startsWith('/play/')" />
+  @if (router.url.startsWith('/play/')) {
+    <p>Return to Play to save or restore a backup.</p>
+  }
+  <hr />
   @if (confirming()) {
     <p>Delete all scores, practice history and review dates from this browser?</p>
     <div class="row">
@@ -60,7 +70,7 @@
       <button class="danger" (click)="store.reset(); settings.close()">Delete progress</button>
     </div>
   } @else {
-    <p>Your progress is saved on this device.</p>
+    <p>Progress stays in this browser unless you save a backup.</p>
     <button class="danger" (click)="confirming.set(true)">Reset progress</button>
   }
 </dialog>

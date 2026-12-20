@@ -1,0 +1,74 @@
+<h3>Backup & restore</h3>
+<small
+  >{{ size() | number: '1.1-1' }} KB · Last confirmed backup:
+  {{ (store.lastBackup() | date: 'mediumDate') || 'Never' }}</small
+>
+@if (pending(); as backup) {
+  <p>Backup from {{ backup.created | date: 'medium' }}</p>
+  <small>Current: {{ store.data().rounds }} rounds · {{ attempts(store.data()) }} answers</small>
+  <small
+    >Backup: {{ backup.progress.rounds }} rounds · {{ attempts(backup.progress) }} answers</small
+  >
+  @if (warning()) {
+    <p class="alert" role="alert">
+      This backup may be older or missing progress. Save your current progress first.
+    </p>
+  }
+  <p>Replace all progress on this device? Results won’t be merged. Settings stay the same.</p>
+  <button class="secondary" (click)="clear()">Cancel</button>
+  <button class="danger" (click)="restore()">Replace progress</button>
+} @else if (saving()) {
+  <p>Save a copy of your scores, streak and review dates.</p>
+  <button class="primary" [disabled]="busy()" (click)="save('download')">Download JSON</button>
+  <h4>Google Drive</h4>
+  @if (canShare) {
+    <small>Choose Drive from your device’s share menu if available.</small>
+    <button class="secondary" [disabled]="busy()" (click)="save('share')">
+      Share to Google Drive…
+    </button>
+  }
+  @if (picker) {
+    <small
+      >Using Drive for desktop? Select your synced Google Drive folder in the save window.</small
+    >
+    <button class="secondary" [disabled]="busy()" (click)="save('folder')">
+      Save to a Drive folder…
+    </button>
+  }
+  <small
+    >You can also download the file and
+    <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer"
+      ><u>open Google Drive</u></a
+    >
+    to upload it manually.</small
+  >
+  @if (awaitingConfirmation()) {
+    <p class="notice">{{ message() }}</p>
+    <button class="primary" (click)="confirm()">I saved the backup</button>
+  }
+  <button class="secondary" (click)="clear()">Back</button>
+} @else {
+  <button class="primary" (click)="clear(); saving.set(true)">Save backup</button>
+  <input
+    #file
+    hidden
+    type="file"
+    accept=".json,.txt,application/json,text/plain"
+    (change)="preview(file)"
+  />
+  <button class="secondary" (click)="file.click()">Restore backup</button>
+  <label class="row"
+    >Remind me<select
+      #interval
+      [value]="store.reminder()"
+      (change)="store.setReminder(+interval.value)"
+    >
+      <option value="0">Off</option>
+      <option value="7">Weekly</option>
+      <option value="30">Monthly</option>
+    </select></label
+  >
+}
+@if (message() && !awaitingConfirmation()) {
+  <p class="notice" role="status">{{ message() }}</p>
+}
